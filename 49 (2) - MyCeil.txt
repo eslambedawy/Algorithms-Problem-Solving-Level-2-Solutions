@@ -1,0 +1,43 @@
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+float ReadNumber()
+{
+    float Number = 0;
+
+    cout << "Please Enter a Number?\n";
+    cin >> Number;
+
+    return Number;
+}
+
+float GetFractionPart(float Number)
+{
+    return Number - floor(Number);
+}
+
+int MyCeil(float Number)
+{
+    int IntPart = (int)Number;
+
+    if (Number > IntPart)
+    {
+        return IntPart + 1;
+    }
+    else
+    {
+        return IntPart;
+    }
+}
+
+int main()
+{
+    float Number = ReadNumber();
+
+    cout << "My Ceil Result: " << MyCeil(Number) << endl;
+    cout << "C++ Ceil Result: " << ceil(Number) << endl;
+
+    return 0;
+}

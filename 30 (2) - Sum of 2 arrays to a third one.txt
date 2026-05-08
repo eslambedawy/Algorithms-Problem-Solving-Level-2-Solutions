@@ -1,0 +1,76 @@
+#include <iostream>
+#include <ctime>
+#include <cstdlib>
+
+using namespace std;
+
+int ReadPositiveNumber(string Message)
+{
+    int Number = 0;
+
+    do
+    {
+        cout << Message << endl;
+        cin >> Number;
+
+    } while (Number <= 0);
+
+    return Number;
+}
+
+int RandomNumber(int From, int To)
+{
+    return rand() % (To - From + 1) + From;
+}
+
+void FillArrayWithRandomNumbers(int Arr[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        Arr[i] = RandomNumber(1, 100);
+    }
+}
+
+void PrintArray(int Arr[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        cout << Arr[i] << " ";
+    }
+}
+
+void SumArrays(int Arr[100], int Arr2[100], int Sum[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        Sum[i] = Arr[i] + Arr2[i];
+    }
+}
+
+int main()
+{
+    srand((unsigned)time(NULL));
+
+    int Arr[100], Arr2[100], Sum[100], arrLength;
+
+    arrLength = ReadPositiveNumber("How Many Elements? ");
+
+    if (arrLength > 100)
+        arrLength = 100;
+
+    FillArrayWithRandomNumbers(Arr, arrLength);
+    FillArrayWithRandomNumbers(Arr2, arrLength);
+
+    SumArrays(Arr, Arr2, Sum, arrLength);
+
+    cout << "\nArray 1 Elements: ";
+    PrintArray(Arr, arrLength);
+
+    cout << "\nArray 2 Elements: ";
+    PrintArray(Arr2, arrLength);
+
+    cout << "\nSum Of Arrays: ";
+    PrintArray(Sum, arrLength);
+
+    return 0;
+}

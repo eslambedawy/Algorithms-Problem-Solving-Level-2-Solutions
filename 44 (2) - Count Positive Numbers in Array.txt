@@ -1,0 +1,63 @@
+#include<iostream>
+#include<ctime>
+#include<cstdlib>
+
+using namespace std;
+
+int RandomNumber(int From, int To)
+{
+    return rand() % (To - From + 1) + From;
+}
+
+void FillArrayWithRandomNumbers(int Arr[100], int &arrLength)
+{
+    cout << "How Many Elements?\n";
+    cin >> arrLength;
+
+    if (arrLength > 100)
+        arrLength = 100;
+
+    for (int i = 0; i < arrLength; i++)
+    {
+        Arr[i] = RandomNumber(-100, 100);
+    }
+}
+
+int PositiveCount(int Arr[100], int arrLength)
+{
+    int Counter = 0;
+
+    for (int i = 0; i < arrLength; i++)
+    {
+        if (Arr[i] > 0)
+        {
+            Counter++;
+        }
+    }
+
+    return Counter;
+}
+
+void PrintArray(int Arr[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        cout << Arr[i] << " ";
+    }
+}
+
+int main()
+{
+    srand((unsigned)time(NULL));
+
+    int Arr[100], arrLength = 0;
+
+    FillArrayWithRandomNumbers(Arr, arrLength);
+
+    cout << "\nArray Elements: ";
+    PrintArray(Arr, arrLength);
+
+    cout << "\nPositive Numbers Count is: " << PositiveCount(Arr, arrLength) << endl;
+
+    return 0;
+}

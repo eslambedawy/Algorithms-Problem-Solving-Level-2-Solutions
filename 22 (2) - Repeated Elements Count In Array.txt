@@ -1,0 +1,73 @@
+#include <iostream>
+using namespace std;
+
+int ReadPositiveNumber(string Message)
+{
+    int Number = 0;
+
+    do
+    {
+        cout << Message;
+        cin >> Number;
+
+    } while (Number < 0);
+
+    return Number;
+}
+
+void ReadArray(int Arr[100], int &arrLength)
+{
+    cout << "Enter Number of Elements:\n";
+    cin >> arrLength;
+
+    cout << "Enter Array Elements\n\n";
+
+    for (int i = 0; i < arrLength; i++)
+    {
+        cout << "Element [" << i + 1 << "]: ";
+        cin >> Arr[i];
+    }
+}
+
+void PrintArray(int Arr[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        cout << Arr[i] << " ";
+    }
+}
+
+int TimesRepeated(int Arr[100], int arrLength, int NumberToCheck)
+{
+    int Count = 0;
+
+    for (int i = 0; i < arrLength; i++)
+    {
+        if (Arr[i] == NumberToCheck)
+        {
+            Count++;
+        }
+    }
+
+    return Count;
+}
+
+int main()
+{
+    int Arr[100], arrLength, NumberToCheck;
+
+    ReadArray(Arr, arrLength);
+
+    NumberToCheck = ReadPositiveNumber("Enter The Number You Want To Check: ");
+
+    cout << "\nOriginal Array: ";
+    PrintArray(Arr, arrLength);
+
+    cout << endl;
+
+    cout << NumberToCheck << " Is Repeated "
+         << TimesRepeated(Arr, arrLength, NumberToCheck)
+         << " Time(s)\n";
+
+    return 0;
+}

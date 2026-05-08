@@ -1,0 +1,100 @@
+#include <iostream>
+#include <string>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+enum enCharType { SmallLatter = 1, CapitalLetter = 2, SpechialCaracter = 3, Digit = 4 };
+
+int RandomNumber(int From, int To)
+{
+    return rand() % (To - From + 1) + From;
+}
+
+int ReadPositiveNumber(string Message)
+{
+    int Number = 0;
+    do
+    {
+        cout << Message << endl;
+        cin >> Number;
+
+    } while (Number <= 0);
+
+    return Number;
+}
+
+char GetRandomCharacter(enCharType CharType)
+{
+    switch (CharType)
+    {
+    case SmallLatter:
+        return char(RandomNumber(97, 122));
+    case CapitalLetter:
+        return char(RandomNumber(65, 90));
+    case SpechialCaracter:
+        return char(RandomNumber(33, 47));
+    case Digit:
+        return char(RandomNumber(48, 57));
+    default:
+        return char(0);
+    }
+}
+
+string GeneratWord(enCharType CharType, short Length)
+{
+    string Word = "";
+
+    for (int i = 1; i <= Length; i++)
+    {
+        Word += GetRandomCharacter(CharType);
+    }
+
+    return Word;
+}
+
+string GenerateKey()
+{
+    string Key = "";
+
+    Key = GeneratWord(enCharType::CapitalLetter, 4) + "-"
+        + GeneratWord(enCharType::CapitalLetter, 4) + "-"
+        + GeneratWord(enCharType::CapitalLetter, 4) + "-"
+        + GeneratWord(enCharType::CapitalLetter, 4);
+
+    return Key;
+}
+
+void FillArrayWithKeys(string Arr[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        Arr[i] = GenerateKey();
+    }
+}
+
+void PrintStringArray(string Arr[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        cout << "Array [" << i << "] : " << Arr[i] << endl;
+    }
+}
+
+int main()
+{
+    srand((unsigned)time(NULL));
+
+    string Arr[100];
+    int arrLength = ReadPositiveNumber("Enter How Many Keys Do You Want? ");
+
+    if (arrLength > 100)
+        arrLength = 100;
+
+    FillArrayWithKeys(Arr, arrLength);
+
+    PrintStringArray(Arr, arrLength);
+
+    return 0;
+}

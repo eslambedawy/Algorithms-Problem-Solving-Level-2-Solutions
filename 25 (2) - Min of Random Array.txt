@@ -1,0 +1,61 @@
+#include <iostream>
+#include <ctime>
+#include <cstdlib>
+
+using namespace std;
+
+int ReadRandomNumber(int From, int To)
+{
+    int randNum = rand() % (To - From + 1) + From;
+    return randNum;
+}
+
+void FillArrayWithRandomNumbers(int Arr[100], int &arrLength)
+{
+    cout << "Enter Number Of Elements: ";
+    cin >> arrLength;
+
+    for (int i = 0; i < arrLength; i++)
+    {
+        Arr[i] = ReadRandomNumber(1, 100);
+    }
+}
+
+void PrintArray(int Arr[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        cout << Arr[i] << " ";
+    }
+}
+
+int MinimumNumberInArray(int Arr[100], int arrLength)
+{
+    int Minimum = Arr[0];
+
+    for (int i = 1; i < arrLength; i++)
+    {
+        if (Arr[i] < Minimum)
+        {
+            Minimum = Arr[i];
+        }
+    }
+
+    return Minimum;
+}
+
+int main()
+{
+    srand((unsigned)time(NULL));
+
+    int Arr[100], arrLength;
+
+    FillArrayWithRandomNumbers(Arr, arrLength);
+
+    cout << "\nArray Elements: ";
+    PrintArray(Arr, arrLength);
+
+    cout << "\nMinimum Number is: " << MinimumNumberInArray(Arr, arrLength);
+
+    return 0;
+}

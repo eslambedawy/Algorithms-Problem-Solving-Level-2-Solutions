@@ -1,0 +1,85 @@
+#include<iostream>
+#include<cstdlib>
+#include<ctime>
+
+using namespace std;
+
+enum enPrimeNotPrime { Prime = 1, NotPrime };
+
+int ReadRandomNumber(int From, int To)
+{
+    return rand() % (To - From + 1) + From;
+}
+
+enPrimeNotPrime CheckPrime(int Number)
+{
+    if (Number <= 1)
+        return NotPrime;
+
+    int M = Number / 2;
+
+    for (int i = 2; i <= M; i++)
+    {
+        if (Number % i == 0)
+            return NotPrime;
+    }
+
+    return Prime;
+}
+
+void FillArrayWithRandomNumbers(int Arr[100], int &arrLength)
+{
+    cout << "Enter Number Of Elements:\n";
+    cin >> arrLength;
+
+    for (int i = 0; i < arrLength; i++)
+    {
+        Arr[i] = ReadRandomNumber(1, 100);
+    }
+}
+
+void AddArrayElement(int Number, int Arr[100], int &arrLength)
+{
+    Arr[arrLength] = Number;
+    arrLength++;
+}
+
+void CopyPrimeNumbers(int Source[100], int Dest[100], int SourceLength, int &DestLength)
+{
+    for (int i = 0; i < SourceLength; i++)
+    {
+        if (CheckPrime(Source[i]) == Prime)
+        {
+            AddArrayElement(Source[i], Dest, DestLength);
+        }
+    }
+}
+
+void PrintArray(int Arr[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        cout << Arr[i] << " ";
+    }
+    cout << endl;
+}
+
+int main()
+{
+    srand((unsigned)time(NULL));
+
+    int Arr[100], Arr2[100];
+    int arrLength = 0, arrLength2 = 0;
+
+    FillArrayWithRandomNumbers(Arr, arrLength);
+
+    CopyPrimeNumbers(Arr, Arr2, arrLength, arrLength2);
+
+    cout << "\nArray Elements 1: ";
+    PrintArray(Arr, arrLength);
+
+    cout << "\nPrime Numbers: ";
+    PrintArray(Arr2, arrLength2);
+
+    return 0;
+}

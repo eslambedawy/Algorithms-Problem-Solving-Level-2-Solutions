@@ -1,0 +1,96 @@
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+
+using namespace std;
+
+enum enCharType
+{
+    SmallLatter = 1,
+    CapitalLetter = 2,
+    SpechialCaracter = 3,
+    Digit = 4
+};
+
+int RandomNumber(int From, int To)
+{
+    int randNum = rand() % (To - From + 1) + From;
+    return randNum;
+}
+
+int ReadPositiveNumber(string Message)
+{
+    int Number = 0;
+
+    do
+    {
+        cout << Message << endl;
+        cin >> Number;
+
+    } while (Number < 0);
+
+    return Number;
+}
+
+char GetRandomCharacter(enCharType CharType)
+{
+    switch (CharType)
+    {
+    case SmallLatter:
+        return char(RandomNumber(97, 122));
+
+    case CapitalLetter:
+        return char(RandomNumber(65, 90));
+
+    case SpechialCaracter:
+        return char(RandomNumber(33, 47));
+
+    case Digit:
+        return char(RandomNumber(48, 57));
+
+    default:
+        return '?';
+    }
+}
+
+string GeneratWord(enCharType CharType, short Length)
+{
+    string Word = "";
+
+    for (int i = 1; i <= Length; i++)
+    {
+        Word = Word + GetRandomCharacter(CharType);
+    }
+
+    return Word;
+}
+
+string GenerateKey()
+{
+    string Key = "";
+
+    Key = Key + GeneratWord(enCharType::CapitalLetter, 4) + "-"
+              + GeneratWord(enCharType::CapitalLetter, 4) + "-"
+              + GeneratWord(enCharType::CapitalLetter, 4) + "-"
+              + GeneratWord(enCharType::CapitalLetter, 4);
+
+    return Key;
+}
+
+void GenerateKeys(short HowManyKeys)
+{
+    for (int i = 1; i <= HowManyKeys; i++)
+    {
+        cout << "Key [" << i << "]: ";
+        cout << GenerateKey() << endl;
+    }
+}
+
+int main()
+{
+    srand((unsigned)time(NULL));
+
+    GenerateKeys(ReadPositiveNumber("Please Enter How Many Keys to Generate ?"));
+
+    return 0;
+}

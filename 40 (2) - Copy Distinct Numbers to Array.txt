@@ -1,0 +1,74 @@
+#include <iostream>
+#include <ctime>
+#include <cstdlib>
+
+using namespace std;
+
+void FillArray(int Arr[100], int &arrLength)
+{
+    arrLength = 10;
+    Arr[0] = 10;
+    Arr[1] = 10;
+    Arr[2] = 10;
+    Arr[3] = 50;
+    Arr[4] = 50;
+    Arr[5] = 70;
+    Arr[6] = 70;
+    Arr[7] = 70;
+    Arr[8] = 70;
+    Arr[9] = 90;
+}
+
+void PrintArray(int Arr[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        cout << Arr[i] << " ";
+    }
+    cout << endl;
+}
+
+bool IsNumberInArray(int Number, int Arr[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        if (Arr[i] == Number)
+            return true;
+    }
+    return false;
+}
+
+void AddArrayElement(int Number, int Arr[100], int &arrLength)
+{
+    Arr[arrLength] = Number;
+    arrLength++;
+}
+
+void CopyDistinctNumbers(int Source[100], int Dest[100], int SourceLength, int &DestLength)
+{
+    for (int i = 0; i < SourceLength; i++)
+    {
+        if (!IsNumberInArray(Source[i], Dest, DestLength))
+        {
+            AddArrayElement(Source[i], Dest, DestLength);
+        }
+    }
+}
+
+int main()
+{
+    int arrSource[100], SourceLength = 0;
+    int arrDest[100], DestLength = 0;
+
+    FillArray(arrSource, SourceLength);
+
+    cout << "\nArray 1 Elements: ";
+    PrintArray(arrSource, SourceLength);
+
+    CopyDistinctNumbers(arrSource, arrDest, SourceLength, DestLength);
+
+    cout << "\nDistinct Numbers: ";
+    PrintArray(arrDest, DestLength);
+
+    return 0;
+}

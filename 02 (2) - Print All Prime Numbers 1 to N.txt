@@ -1,0 +1,48 @@
+#include <iostream>
+#include <cmath>
+using namespace std;
+
+enum enPrimeNotPrime { Prime = 1, NotPrime = 2 };
+
+float ReadPositiveNumber(string Message)
+{
+    float Number;
+    do
+    {
+        cout << Message << endl;
+        cin >> Number;
+    } while (Number < 0);
+
+    return Number;
+}
+
+enPrimeNotPrime CheckPrime(int Number)
+{
+    if (Number < 2)
+        return NotPrime;
+
+    for (int i = 2; i <= sqrt(Number); i++)
+    {
+        if (Number % i == 0)
+            return NotPrime;
+    }
+
+    return Prime;
+}
+
+void PrintPrimeNumbersFrom1ToN(int Number)
+{
+    for (int i = 1; i <= Number; i++)
+    {
+        if (CheckPrime(i) == Prime)
+            cout << i << " is Prime\n";
+    }
+}
+
+int main()
+{
+    int N = ReadPositiveNumber("Enter a positive number: ");
+    PrintPrimeNumbersFrom1ToN(N);
+
+    return 0;
+}

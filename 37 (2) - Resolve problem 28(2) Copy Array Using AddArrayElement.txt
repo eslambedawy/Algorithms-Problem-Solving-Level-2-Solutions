@@ -1,0 +1,64 @@
+#include<iostream>
+#include<cstdlib>
+#include<ctime>
+
+using namespace std;
+
+int ReadRandomNumber(int From, int To)
+{
+    return rand() % (To - From + 1) + From;
+}
+
+void FillArrayWithRandomNumbers(int Arr[100], int &arrLength)
+{
+    cout << "Enter Number Of Elements:\n";
+    cin >> arrLength;
+
+    for (int i = 0; i < arrLength; i++)
+    {
+        Arr[i] = ReadRandomNumber(1, 100);
+    }
+}
+
+void AddArrayElement(int Number, int Arr[100], int &arrLength)
+{
+    Arr[arrLength] = Number;
+    arrLength++;
+}
+
+void CopyArrayUsingAddArrayElement(int Source[100], int Dest[100], int SourceLength, int &DestLength)
+{
+    for (int i = 0; i < SourceLength; i++)
+    {
+        AddArrayElement(Source[i], Dest, DestLength);
+    }
+}
+
+void PrintArray(int Arr[100], int arrLength)
+{
+    for (int i = 0; i < arrLength; i++)
+    {
+        cout << Arr[i] << " ";
+    }
+    cout << endl;
+}
+
+int main()
+{
+    srand((unsigned)time(NULL));
+
+    int Arr[100], Arr2[100];
+    int arrLength = 0, arrLength2 = 0;
+
+    FillArrayWithRandomNumbers(Arr, arrLength);
+
+    CopyArrayUsingAddArrayElement(Arr, Arr2, arrLength, arrLength2);
+
+    cout << "\nArray Elements 1: ";
+    PrintArray(Arr, arrLength);
+
+    cout << "\nArray Elements 2: ";
+    PrintArray(Arr2, arrLength2);
+
+    return 0;
+}

@@ -1,0 +1,30 @@
+#include <iostream>
+#include <cmath>
+
+using namespace std;
+
+float ReadNumber()
+{
+    float Number = 0;
+
+    cout << "Please Enter a Number?\n";
+    cin >> Number;
+
+    return Number;
+}
+
+float MyABS(float Number)
+{
+    return (Number < 0) ? -Number : Number;
+}
+
+int main()
+{
+    float Number = ReadNumber();
+
+    cout << "My ABS Result: " << MyABS(Number) << endl;
+
+    cout << "C++ fabs Result: " << fabs(Number) << endl;
+
+    return 0;
+}
